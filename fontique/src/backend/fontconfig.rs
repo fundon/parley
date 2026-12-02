@@ -790,8 +790,9 @@ impl SystemFonts {
             // We've performed font substitution and then sorted everything by
             // "closeness", so the good fonts should be at the top. Once we see
             // a fallback font (one that's not part of the family we explicitly
-            // asked for), we can stop.
-            if family_name != name.name() {
+            // asked for), we can stop. A fallback can sort ahead of the real
+            // family, so keep scanning until we've collected at least one member.
+            if family_name != name.name() && !font_infos.is_empty() {
                 break;
             }
 
